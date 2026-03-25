@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martín Mitre — Portfolio de Automatizaciones & Agentes IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #09090b;
+  --bg-secondary: #111113;
+  --bg-card: #16161a;
+  --bg-card-hover: #1c1c21;
+  --border: #27272a;
+  --border-accent: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #22d3ee;
+  --accent-secondary: #a78bfa;
+  --accent-green: #34d399;
+  --accent-orange: #fb923c;
+  --accent-pink: #f472b6;
+  --gradient-1: linear-gradient(135deg, #22d3ee, #a78bfa);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(9,9,11,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-bottom-color: var(--border); }
+.nav-logo {
+  font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo .dot {
+  width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity:1; box-shadow: 0 0 10px var(--accent); }
+  50% { opacity:0.5; box-shadow: 0 0 20px var(--accent); }
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none; font-size: 0.88rem;
+  font-weight: 500; transition: color 0.3s; letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 120px 40px 80px; position: relative;
+}
+.hero-bg { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg .orb {
+  position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-bg .orb-1 { width:500px;height:500px;background:var(--accent);top:-10%;right:-5%; }
+.hero-bg .orb-2 { width:400px;height:400px;background:var(--accent-secondary);bottom:-10%;left:-5%;animation-delay:-3s; }
+.hero-bg .orb-3 { width:300px;height:300px;background:var(--accent-green);top:40%;left:40%;animation-delay:-5s;opacity:0.15; }
+@keyframes float {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-30px) scale(1.05); }
+  66% { transform: translate(-20px,20px) scale(0.95); }
+}
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 20px; border: 1px solid var(--border); border-radius: 50px;
+  font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 32px;
+  background: var(--bg-secondary); font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  animation: fadeUp 0.8s ease both;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800;
+  line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+.hero h1 .gradient-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p {
+  font-size: 1.15rem; color: var(--text-secondary); max-width: 560px;
+  margin: 0 auto 40px; font-weight: 400; line-height: 1.7;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat .number {
+  font-size: 2rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+  background: var(--gradient-1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-stat .label {
+  font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.1em; margin-top: 4px; font-weight: 500;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+  margin-bottom: 12px; font-weight: 600;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em;
+}
+
+.projects-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-bottom: 24px; }
+
+.featured-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 40px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.featured-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  opacity: 0; transition: opacity 0.4s;
+}
+.featured-card:nth-child(1)::before { background: linear-gradient(90deg,#22d3ee,#a78bfa); }
+.featured-card:nth-child(2)::before { background: linear-gradient(90deg,#34d399,#22d3ee); }
+.featured-card:nth-child(3)::before { background: linear-gradient(90deg,#fb923c,#f472b6); }
+.featured-card:hover {
+  border-color: var(--border-accent); background: var(--bg-card-hover);
+  transform: translateY(-4px);
+}
+.featured-card:hover::before { opacity: 1; }
+
+.featured-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3.5rem; font-weight: 800; color: var(--border);
+  line-height: 1; letter-spacing: -0.05em; margin-bottom: 16px;
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.card-number { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+.card-category {
+  font-size: 0.72rem; padding: 5px 14px; border-radius: 50px;
+  font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.cat-agente { background: rgba(34,211,238,0.1); color: var(--accent); border: 1px solid rgba(34,211,238,0.2); }
+.cat-ecommerce { background: rgba(251,146,60,0.1); color: var(--accent-orange); border: 1px solid rgba(251,146,60,0.2); }
+.cat-marketing { background: rgba(244,114,182,0.1); color: var(--accent-pink); border: 1px solid rgba(244,114,182,0.2); }
+
+.card-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; line-height: 1.3; }
+.card-client { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; font-weight: 500; }
+.card-description { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+
+.card-metric {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; background: rgba(34,211,238,0.04);
+  border: 1px solid rgba(34,211,238,0.08);
+  border-radius: var(--radius-sm); margin-bottom: 20px;
+}
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem; font-weight: 700; color: var(--accent-green); white-space: nowrap;
+}
+.metric-label { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4; }
+
+.card-stack { display: flex; flex-wrap: wrap; gap: 8px; }
+.stack-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  padding: 5px 12px; background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text-muted); font-weight: 500; transition: all 0.3s;
+}
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+
+.project-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 36px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gradient-1); opacity: 0; transition: opacity 0.4s;
+}
+.project-card:hover {
+  border-color: var(--border-accent); background: var(--bg-card-hover);
+  transform: translateY(-4px);
+}
+.project-card:hover::before { opacity: 1; }
+
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.tech-item {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 24px; text-align: center;
+  transition: all 0.3s;
+}
+.tech-item:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+.tech-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+.tech-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.tech-desc { font-size: 0.75rem; color: var(--text-muted); }
+
+.cta-section { text-align: center; padding: 80px 40px; position: relative; }
+.cta-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 64px; position: relative;
+  overflow: hidden; max-width: 700px; margin: 0 auto;
+}
+.cta-box::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--gradient-1); }
+.cta-box h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 16px; }
+.cta-box p { color: var(--text-secondary); margin-bottom: 32px; font-size: 1rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px;
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600;
+  text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--accent); color: var(--bg-primary); }
+.btn-primary:hover { box-shadow: 0 0 30px rgba(34,211,238,0.3); transform: translateY(-2px); }
+
+footer {
+  text-align: center; padding: 40px;
+  border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem;
+}
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .projects-grid, .projects-featured { grid-template-columns: 1fr; }
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .cta-box { padding: 40px 24px; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo"><span class="dot"></span> Martín Mitre</div>
+  <div class="nav-links">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#stack">Stack</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="icon">⚡</span> Especialista en automatizaciones & agentes IA</div>
+    <h1>Automatizo negocios<br>con <span class="gradient-text">Inteligencia Artificial</span></h1>
+    <p>Diseño e implemento agentes conversacionales y flujos de automatización que reducen tareas manuales, aumentan ventas y transforman la operación de e-commerce e inmobiliarias.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="number">8</div><div class="label">Proyectos</div></div>
+      <div class="hero-stat"><div class="number">+$2M</div><div class="label">USD generados con bots</div></div>
+      <div class="hero-stat"><div class="number">85%</div><div class="label">Resolución sin humano</div></div>
+      <div class="hero-stat"><div class="number">20</div><div class="label">Propiedades vendidas</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="section-header reveal">
+    <div class="section-label">// Proyectos destacados</div>
+    <div class="section-title">Agentes IA en producción</div>
+  </div>
+
+  <div class="projects-featured">
+    <div class="featured-card reveal">
+      <div class="featured-number">01</div>
+      <div class="card-top"><span class="card-category cat-agente">Agente IA</span></div>
+      <div class="card-title">Agente de Ventas — EMILY</div>
+      <div class="card-client">Marca cosmética · E-commerce</div>
+      <div class="card-description">Agente conversacional de ventas para e-commerce cosmético que atiende consultas, recomienda productos y guía al cliente hasta la compra con un tono humano y cercano. Acepta audios, imágenes y resuelve objeciones. Automatiza respuestas frecuentes y deriva casos sensibles al equipo.</div>
+      <div class="card-metric">
+        <div class="metric-value">85%</div>
+        <div class="metric-label">Resolución sin intervención humana</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Shopify</span>
+        <span class="stack-tag">Redis</span><span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="featured-card reveal">
+      <div class="featured-number">02</div>
+      <div class="card-top"><span class="card-category cat-agente">Agente IA</span></div>
+      <div class="card-title">Agente de Ventas con Stock — Mateco</div>
+      <div class="card-client">Mayorista de mates · B2B</div>
+      <div class="card-description">Agente conversacional de ventas mayoristas que atiende consultas, recomienda productos y arma pedidos completos con validación de stock en tiempo real. Automatiza todo el proceso de venta por WhatsApp — desde catálogo hasta cierre y cobro.</div>
+      <div class="card-metric">
+        <div class="metric-value">+$15M</div>
+        <div class="metric-label">Generados automáticamente con el bot</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Redis</span>
+        <span class="stack-tag">PostgreSQL</span><span class="stack-tag">Google Sheets</span>
+        <span class="stack-tag">Gmail</span>
+      </div>
+    </div>
+
+    <div class="featured-card reveal">
+      <div class="featured-number">03</div>
+      <div class="card-top"><span class="card-category cat-agente">Agente IA</span></div>
+      <div class="card-title">Agente Inmobiliario</div>
+      <div class="card-client">Galindo S.A. · Constructora & Inmobiliaria</div>
+      <div class="card-description">Agente conversacional de ventas inmobiliarias que califica leads, releva necesidades y presenta departamentos según criterios específicos. Guía al cliente durante todo el proceso de decisión, derivando estratégicamente a llamadas comerciales.</div>
+      <div class="card-metric">
+        <div class="metric-value">20</div>
+        <div class="metric-label">Propiedades vendidas gracias al bot en los últimos 3 meses</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Redis</span>
+        <span class="stack-tag">PostgreSQL</span><span class="stack-tag">Google Sheets</span>
+        <span class="stack-tag">Gmail</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header reveal" style="margin-top: 64px;">
+    <div class="section-label">// Automatizaciones E-commerce</div>
+    <div class="section-title">Flujos Shopify + WhatsApp</div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="card-top">
+        <span class="card-number">04</span>
+        <span class="card-category cat-ecommerce">E-commerce</span>
+      </div>
+      <div class="card-title">Recuperación de Carrito</div>
+      <div class="card-client">E-commerce · Shopify</div>
+      <div class="card-description">Flujo automatizado que detecta carritos abandonados y envía recordatorios por WhatsApp. Cuando se recupera, notifica a la tienda y registra los montos para medir el impacto en ingresos.</div>
+      <div class="card-metric">
+        <div class="metric-value">+$4M</div>
+        <div class="metric-label">Extra en ventas por mes · 6% tasa de conversión en carritos abandonados</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Shopify</span>
+        <span class="stack-tag">WhatsApp API</span><span class="stack-tag">Gmail</span>
+        <span class="stack-tag">Sheets</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-top">
+        <span class="card-number">05</span>
+        <span class="card-category cat-ecommerce">E-commerce</span>
+      </div>
+      <div class="card-title">Gestión de Transferencias</div>
+      <div class="card-client">E-commerce · Shopify</div>
+      <div class="card-description">Agente de post-compra que gestiona pedidos con pago por transferencia, enviando datos de pago inmediatamente. Realiza seguimiento activo y envía recordatorios automáticos.</div>
+      <div class="card-metric">
+        <div class="metric-value">-60%</div>
+        <div class="metric-label">Reducción de pagos no completados</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Shopify</span>
+        <span class="stack-tag">WhatsApp API</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-top">
+        <span class="card-number">06</span>
+        <span class="card-category cat-ecommerce">E-commerce</span>
+      </div>
+      <div class="card-title">Códigos de Seguimiento</div>
+      <div class="card-client">E-commerce · Shopify</div>
+      <div class="card-description">Detecta cuando una orden se completa con tracking y envía automáticamente al cliente un mensaje con el link de seguimiento. Reduce consultas manuales tipo "¿dónde está mi pedido?".</div>
+      <div class="card-metric">
+        <div class="metric-value">↓</div>
+        <div class="metric-label">Reducción significativa de consultas de seguimiento</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Shopify</span>
+        <span class="stack-tag">WhatsApp API</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-top">
+        <span class="card-number">07</span>
+        <span class="card-category cat-marketing">Marketing</span>
+      </div>
+      <div class="card-title">Upsell Automático</div>
+      <div class="card-client">E-commerce · Shopify</div>
+      <div class="card-description">Flujo de post-compra que envía recomendaciones de productos complementarios inmediatamente después de la compra. Aprovecha el momento de mayor intención para aumentar el ticket promedio.</div>
+      <div class="card-metric">
+        <div class="metric-value">10%</div>
+        <div class="metric-label">Tasa de conversión en upsell</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Shopify</span>
+        <span class="stack-tag">WhatsApp API</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-top">
+        <span class="card-number">08</span>
+        <span class="card-category cat-marketing">Marketing</span>
+      </div>
+      <div class="card-title">Envío Masivo de Promociones</div>
+      <div class="card-client">Multi-cliente</div>
+      <div class="card-description">Campañas masivas por WhatsApp que envían promociones a bases de datos de clientes. Permite reactivar clientes, generar demanda y escalar ventas de manera rápida y controlada.</div>
+      <div class="card-metric">
+        <div class="metric-value">4%</div>
+        <div class="metric-label">Conversión a compra · 92% entrega de mensajes</div>
+      </div>
+      <div class="card-stack">
+        <span class="stack-tag">n8n</span><span class="stack-tag">Base de datos</span>
+        <span class="stack-tag">WhatsApp API</span><span class="stack-tag">Evolution API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="section-header reveal">
+    <div class="section-label">// Stack Tecnológico</div>
+    <div class="section-title">Herramientas que domino</div>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-item reveal"><span class="tech-icon">🔧</span><div class="tech-name">n8n</div><div class="tech-desc">Orquestación & Flujos</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🛒</span><div class="tech-name">Shopify</div><div class="tech-desc">E-commerce</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">☁️</span><div class="tech-name">Tienda Nube</div><div class="tech-desc">E-commerce</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">💬</span><div class="tech-name">WhatsApp API</div><div class="tech-desc">Mensajería</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🧠</span><div class="tech-name">OpenAI / LLMs</div><div class="tech-desc">Inteligencia Artificial</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🐘</span><div class="tech-name">PostgreSQL</div><div class="tech-desc">Base de datos</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">⚡</span><div class="tech-name">Redis</div><div class="tech-desc">Caché & Memoria</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">📊</span><div class="tech-name">Google Sheets</div><div class="tech-desc">Datos & Reportes</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">📧</span><div class="tech-name">Gmail</div><div class="tech-desc">Notificaciones</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🔗</span><div class="tech-name">Evolution API</div><div class="tech-desc">WhatsApp Multi-device</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🌐</span><div class="tech-name">Desarrollo Web</div><div class="tech-desc">Frontend & Backend</div></div>
+    <div class="tech-item reveal"><span class="tech-icon">🖥️</span><div class="tech-name">EasyPanel</div><div class="tech-desc">Hosting & Deploy</div></div>
+  </div>
+</section>
+
+<section id="contacto" class="cta-section">
+  <div class="cta-box reveal">
+    <h2>¿Necesitás automatizar tu negocio?</h2>
+    <p>Hablemos sobre cómo puedo ayudarte a escalar tus operaciones con agentes IA y automatizaciones a medida.</p>
+    <div style="display:flex;justify-content:center;">
+      <a href="mailto:martinmitre04@icloud.com" class="btn btn-primary">✉️ martinmitre04@icloud.com</a>
+    </div>
+  </div>
+</section>
+
+<footer><p>Martín Mitre · 2026</p></footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => { entry.target.classList.add('visible'); }, i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
